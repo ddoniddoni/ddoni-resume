@@ -50,6 +50,7 @@ export function ProjectExplorer({ projects }: ProjectExplorerProps) {
       project.role,
       ...project.technologies,
       ...project.background,
+      ...(project.features ?? []),
       ...project.process,
       ...project.outcome,
     ]
