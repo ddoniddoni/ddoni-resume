@@ -1,3 +1,7 @@
+:root:has(.project-detail) {
+  scroll-padding-block-start: 112px;
+}
+
 .project-detail {
   padding-block-start: 16px;
 }
@@ -266,10 +270,6 @@
     margin-block-start: var(--subsection-space);
     padding-block-start: 32px;
     border-block-start: 1px solid var(--line);
-  }
-
-  .project-detail__article section {
-    scroll-margin-block-start: 112px;
   }
 
   .project-detail__article h2 {
