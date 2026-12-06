@@ -37,6 +37,7 @@ export type Project = {
   demoAccounts?: ProjectDemoAccount[];
   featured?: boolean;
   background: string[];
+  features?: string[];
   process: string[];
   outcome: string[];
 };
@@ -437,6 +438,50 @@ export const projects: Project[] = [
       "최대 3곳의 인구 흐름을 같은 기준으로 비교하고, 선택한 장소와 비교 화면을 링크로 공유할 수 있도록 했습니다.",
       "혼잡 단계와 인구 규모를 별도로 보여주고, 결측 구간과 오래된 자료를 명시해 관측 데이터의 한계를 화면에 드러냈습니다.",
       "라이트·다크 모드, 전체화면 현황판과 모바일 세로 레이아웃으로 다양한 화면에서 탐색 흐름을 유지했습니다.",
+    ],
+  },
+  {
+    slug: "ui-pattern-lab",
+    title: "UI Pattern Lab",
+    summary:
+      "모달, 드로어, 콤보박스 같은 UI 패턴을 직접 조작하고, 각 패턴을 언제 쓸지 실제 React 코드와 함께 살펴보는 카탈로그입니다.",
+    organization: "개인 프로젝트",
+    period: "2026",
+    categories: ["personal"],
+    role: "패턴 카탈로그 설계 · React 컴포넌트와 데모 구현 · 접근성 가이드 작성",
+    technologies: ["Next.js 16", "React 19", "TypeScript", "Shiki", "Vitest", "Playwright"],
+    technologyDetails: [
+      { name: "Next.js 16", description: "패턴 상세, 독립 실행 데모, 비교 가이드를 각각 고유 주소로 열 수 있게 구성했습니다." },
+      { name: "React 19", description: "입력, 선택, 포커스 이동을 처리하는 컴포넌트와 사용 예제를 구현했습니다." },
+      { name: "TypeScript", description: "패턴 식별자를 기준으로 카탈로그 항목과 데모, 소스 파일을 연결했습니다." },
+      { name: "Shiki", description: "실제 소스 파일을 서버에서 읽어 구문 강조가 적용된 코드로 표시했습니다." },
+      { name: "Vitest · Playwright", description: "검색 순위와 즐겨찾기 저장 규칙은 단위 테스트로, 키보드 조작과 데모 초기화는 브라우저 테스트로 검증했습니다." },
+    ],
+    tone: "plum",
+    previewImage: {
+      src: "/projects/ui-pattern-lab-catalog.png",
+      alt: "UI Pattern Lab 카탈로그의 분류 필터와 모달 다이얼로그·드로어·팝오버 미리보기",
+    },
+    projectUrl: "https://ui-pattern-lab.vercel.app/",
+    repositoryUrl: "https://github.com/ddoniddoni/ui-pattern-lab",
+    featured: true,
+    background: [
+      "선택지가 많은 입력란에는 셀렉트와 콤보박스 중 무엇이 적합할까요? 두 패턴은 닮았지만 검색할 수 있는지, 키보드로 어떻게 항목을 고르는지에 따라 쓰임이 달라집니다.",
+      "이런 선택을 도울 수 있도록 동작하는 예제와 사용 기준을 한곳에 모았습니다. 데모를 써 본 뒤 같은 화면에서 구현 코드와 키보드 조작법을 확인할 수 있습니다.",
+    ],
+    features: [
+      "한글·영문 이름이나 별칭으로 패턴을 찾고, 검색어와 분류가 담긴 링크를 공유할 수 있습니다.",
+      "패턴 상세에서 데모를 조작하거나 초기화하고, 컴포넌트 코드와 사용 예제를 각각 복사할 수 있습니다.",
+      "비교 가이드에서는 모달과 드로어처럼 쓰임이 겹치는 두 패턴을 나란히 실행할 수 있습니다. 다시 볼 패턴은 즐겨찾기에 저장합니다.",
+    ],
+    process: [
+      "데모를 독립된 문서로 열어 모달 안의 포커스 이동이나 Escape 키 입력을 카탈로그 화면과 분리했습니다.",
+      "데모가 사용하는 파일에서 코드 예제를 직접 읽도록 연결해, 컴포넌트를 바꾸면 상세 페이지의 예제에도 반영되도록 했습니다.",
+      "한글을 조합하는 동안에는 검색을 기다리고, 조합이 끝나면 검색어를 URL에 반영해 뒤로 가기로 이전 탐색 상태를 복원하도록 했습니다.",
+    ],
+    outcome: [
+      "공개 카탈로그에 6개 분류의 실행 데모 20개와 비교 가이드 3개를 배포했습니다.",
+      "저장소 버전에서는 금액 입력, 기간 선택 등으로 범위를 넓혀 패턴 31개와 비교 가이드 4개를 구현했습니다.",
     ],
   },
   {
