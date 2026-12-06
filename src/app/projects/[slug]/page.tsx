@@ -66,6 +66,7 @@ export default async function ProjectDetailPage({
   const projectIndex = projects.findIndex((item) => item.slug === project.slug);
   const previousProject = projects[projectIndex - 1];
   const nextProject = projects[projectIndex + 1];
+  const { features = project.outcome } = project;
   const technologyDetails =
     project.technologyDetails ?? project.technologies.map((name) => ({ name, description: undefined }));
   const featuredTechnologies = project.technologies.slice(0, 3);
@@ -188,7 +189,7 @@ export default async function ProjectDetailPage({
               <section id="features">
                 <h2>{sectionLabels.features}</h2>
                 <ul className="project-detail__list">
-                  {project.outcome.map((item) => (
+                  {features.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
