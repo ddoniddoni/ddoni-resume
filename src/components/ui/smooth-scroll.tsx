@@ -1,11 +1,15 @@
 "use client";
 
-import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { useLayoutEffect } from "react";
 import Lenis from "lenis";
 import "@/styles/ui/smooth-scroll.scss";
 
 export function SmoothScroll() {
-  useEffect(() => {
+  const pathname = usePathname();
+
+  // End wheel inertia before the next page paints at its own scroll position.
+  useLayoutEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let animationFrame = 0;
     let lenis: Lenis | null = null;
@@ -48,7 +52,7 @@ export function SmoothScroll() {
       reducedMotion.removeEventListener("change", handleMotionPreference);
       stopSmoothScroll();
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }
