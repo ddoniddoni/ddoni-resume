@@ -281,7 +281,11 @@ export const projects: Project[] = [
       { name: "dnd-kit", description: "일정 순서 변경과 날짜 간 이동을 구현했습니다." },
       { name: "Liveblocks", description: "동시 편집 데이터, Presence, Undo / Redo 이력을 관리했습니다." },
       { name: "Supabase", description: "인증, 여행 메타데이터, 멤버십과 RLS를 맡았습니다." },
-      { name: "Google Maps Platform", description: "장소 검색, 지도 표시, 여행 동선을 연결하고 사용량을 서버에서 일·월 단위로 제한했습니다." },
+      {
+        name: "Google Maps Platform",
+        description:
+          "장소 검색, 지도 표시, 여행 동선을 연결하고 사용량을 서버에서 일·월 단위로 제한했습니다. 현재 배포에서는 무료 사용량이 끝났지만 운영 비용 때문에 유료 결제를 연결하지 않아, 지도가 개발용 워터마크와 함께 표시됩니다.",
+      },
       {
         name: "OpenAI Responses API",
         description:
